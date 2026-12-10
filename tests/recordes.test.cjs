@@ -50,3 +50,20 @@ teste('uma partida com resultado igual ou menor não apaga os recordes', () => {
   assert.strictEqual(global.localStorage.getItem('bestTime'), '90');
   assert.strictEqual(global.localStorage.getItem('bestScore'), '15');
 });
+
+teste('armazenamento bloqueado não impede iniciar uma partida', () => {
+  global.localStorage = { getItem() { throw new Error('Storage blocked'); } };
+  const batalha = new Battle();
+  assert.doesNotThrow(() => batalha.initGameParameters());
+  assert.strictEqual(batalha.parameters.bestTime, 0);
+  assert.strictEqual(batalha.parameters.bestScore, 0);
+});
+
+teste('falha ao salvar recordes não impede finalizar a partida', () => {
+  global.localStorage = { getItem() { return null; }, setItem() { throw new Error('Storage blocked'); } };
+  const batalha = new Battle(); batalha.initGameParameters();
+  batalha.parameters.gameTimer = 120; batalha.parameters.monstersKilled = 8;
+  assert.doesNotThrow(() => batalha.updateBestScores());
+  assert.strictEqual(batalha.parameters.bestTime, 120);
+  assert.strictEqual(batalha.parameters.bestScore, 8);
+});

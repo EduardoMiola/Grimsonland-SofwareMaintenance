@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import { applySettings, hidePanel, resetHud, showPause, showGameOver, updateHud } from '../ui/interface';
+import { ObjectTypes } from '../configs/objects/constants';
 
 import { bootstrapCollisions, GameLayer } from '../engine';
 import {
@@ -9,6 +11,16 @@ import {
 } from '../configs/rules/layers';
 
 import type { GameLayerConfig } from '../engine';
+
+// Records must not prevent gameplay when browser storage is unavailable.
+function readRecord(key: string): number {
+  try { return Math.max(0, parseInt(localStorage.getItem(key) || '0', 10) || 0); }
+  catch (_) { return 0; }
+}
+function saveRecord(key: string, value: number) {
+  try { localStorage.setItem(key, String(value)); }
+  catch (_) { /* Keep the session record in memory when persistence is blocked. */ }
+}
 
 const LAYER_CONFIG: Omit<GameLayerConfig, 'ctx' | 'state' | 'init'> = {
   id: 'mainLayer',
@@ -84,37 +96,16 @@ export class Battle extends Phaser.State {
 
     this.game.renderer.view.classList.add('no-pointer');
     this.battleTheme.play();
+    applySettings(this.game);
+    resetHud();
+    const pause = document.getElementById('pause-control');
+    if (pause) { pause.hidden = false; pause.onclick = () => this.togglePause(); }
   }
 
   initPauseControls() {
     this.pauseMenu = this.add.group();
-    const backdrop = this.add.graphics(0, 0);
-    backdrop.beginFill(0x000000, 0.8);
-    backdrop.drawRect(0, 0, this.game.width, this.game.height);
-    backdrop.endFill();
-    this.pauseMenu.add(backdrop);
-
-    const title = this.add.text(this.game.width / 2, 210, 'PAUSED', {
-      fontSize: '42px', fill: '#ffffff',
-    });
-    title.anchor.setTo(0.5, 0.5);
-    this.pauseMenu.add(title);
-
-    const option = (label: string, y: number, action: () => void) => {
-      const text = this.add.text(this.game.width / 2, y, label, {
-        fontSize: '26px', fill: '#ffffff',
-      });
-      text.anchor.setTo(0.5, 0.5);
-      text.inputEnabled = true;
-      text.events.onInputDown.add(action, this);
-      this.pauseMenu.add(text);
-      return text;
-    };
-    option('RESUME', 300, this.resumeGame);
-    option('RESTART', 350, this.restartFromPause);
-    option('MAIN MENU', 400, this.returnToMenu);
-    this.audioText = option('', 450, this.toggleAudio);
-    this.updateAudioLabel();
+    this.audioText = this.add.text(0, 0, '', {});
+    this.audioText.visible = false;
     this.pauseMenu.visible = false;
 
     const keyboard = this.game.input.keyboard;
@@ -135,6 +126,7 @@ export class Battle extends Phaser.State {
     this.pauseFlag = true;
     this.sound.pauseAll();
     this.pauseMenu.visible = true;
+    showPause(this);
     this.game.renderer.view.classList.remove('no-pointer');
   }
 
@@ -144,6 +136,7 @@ export class Battle extends Phaser.State {
     this.pauseFlag = false;
     this.pauseMenu.visible = false;
     this.sound.resumeAll();
+    hidePanel();
     this.game.renderer.view.classList.add('no-pointer');
   }
 
@@ -171,6 +164,9 @@ export class Battle extends Phaser.State {
   }
 
   shutdown() {
+    hidePanel();
+    resetHud();
+    this.audioText?.destroy();
     this.pauseKeys.forEach((key) => key.onDown.remove(this.togglePause, this));
     this.pauseKeys = [];
     this.game.input.keyboard.removeKeyCapture(Phaser.Keyboard.P);
@@ -207,13 +203,11 @@ export class Battle extends Phaser.State {
   }
 
   initGameParameters() {
-    const bestTimeFromStorage = localStorage.getItem('bestTime');
-    const bestScoreFromStorage = localStorage.getItem('bestScore');
     this.parameters = {
       monstersKilled: 0,
       gameTimer: 0,
-      bestTime: bestTimeFromStorage ? parseInt(bestTimeFromStorage) || 0 : 0,
-      bestScore: bestScoreFromStorage ? parseInt(bestScoreFromStorage) || 0 : 0,
+      bestTime: readRecord('bestTime'),
+      bestScore: readRecord('bestScore'),
     };
   }
 
@@ -244,8 +238,9 @@ export class Battle extends Phaser.State {
     this.battleTheme.stop();
     this.deathTheme.play();
 
-    this.restartButton.revive();
-    this.restartText.revive();
+    showGameOver(this);
+    const pause = typeof document !== 'undefined' ? document.getElementById('pause-control') : null;
+    if (pause) pause.hidden = true;
     this.game.renderer.view.classList.remove('no-pointer');
 
     this.pauseFlag = true;
@@ -255,12 +250,12 @@ export class Battle extends Phaser.State {
     if (this.parameters.gameTimer > this.parameters.bestTime) {
       this.parameters.bestTime = this.parameters.gameTimer;
 
-      localStorage.setItem('bestTime', this.parameters.bestTime.toString());
+      saveRecord('bestTime', this.parameters.bestTime);
     }
     if (this.parameters.monstersKilled > this.parameters.bestScore) {
       this.parameters.bestScore = this.parameters.monstersKilled;
 
-      localStorage.setItem('bestScore', this.parameters.bestScore.toString());
+      saveRecord('bestScore', this.parameters.bestScore);
     }
   }
 
@@ -281,6 +276,8 @@ export class Battle extends Phaser.State {
   }
 
   restart() {
+    hidePanel();
+    resetHud();
     this.pauseFlag = false;
     this.playerPaused = false;
     this.gameOver = false;
@@ -297,9 +294,16 @@ export class Battle extends Phaser.State {
 
     this.gameLayer.clearLayer();
     this.gameLayer.init();
+    if (typeof document !== 'undefined') { const pause = document.getElementById('pause-control'); if (pause) pause.hidden = false; }
+    applySettings(this.game);
   }
 
   update() {
     this.prepareForRender();
+    const controller = this.gameLayer.getObjectsByType(ObjectTypes.Controller)[0];
+    if (controller) {
+      const p = controller.parameters;
+      updateHud(p.currentWave, p.monsterKilled, p.monsterOnWave);
+    }
   }
 }

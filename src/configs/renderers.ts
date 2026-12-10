@@ -1,3 +1,4 @@
+import { reducedDetails } from '../ui/interface';
 import { ObjectTypes } from './objects/constants';
 import { Effects } from './rules/constants';
 
@@ -26,6 +27,7 @@ const ellipse = (
 };
 
 export const fog: Render = (obj) => {
+	if (reducedDetails()) return;
 	const ctx = obj.layer.ctx;
 	const x = obj.layer.getObjectsByType(ObjectTypes.Player)[0].pos.x;
 	const y = obj.layer.getObjectsByType(ObjectTypes.Player)[0].pos.y;
@@ -252,7 +254,7 @@ export const text: Render = (obj) => {
 
 	ctx.font = fontConfig;
 	ctx.fillStyle = obj.parameters.color || '#FFF';
-	ctx.fillText(obj.parameters.text, obj.pos.x, obj.pos.y);
+	ctx.fillText(obj.parameters.text, 0, 0);
 
 	ctx.translate(obj.layer.translate.x, obj.layer.translate.y);
 };

@@ -1,5 +1,5 @@
 import { ObjectTypes } from './constants';
-import { ui as uiRender, text as textRender, expBar as expBarRender } from '../renderers';
+import { ui as uiRender } from '../renderers';
 
 import type { GameObject, GameObjectConfig, GameRule } from '../../engine';
 
@@ -33,8 +33,8 @@ const countMonsterKilled: GameRule = {
 export const counter: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
-  pos: [5, 13],
-  render: textRender,
+  pos: [16, 30],
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -47,7 +47,7 @@ export const leftOnWaveLabel: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
   pos: [5, 100],
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -66,8 +66,8 @@ const levelRule: GameRule = {
 export const level: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
-  pos: [35, 45],
-  render: expBarRender,
+  pos: [35, 85],
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#EFEFEF',
@@ -86,8 +86,8 @@ const timerRule: GameRule = {
 export const timer: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
-  pos: [5, 23],
-  render: textRender,
+  pos: [16, 58],
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -104,9 +104,9 @@ const bestTimeRule: GameRule = {
 
 export const bestTime: GameObjectConfig = {
   type: ObjectTypes.UI,
-  pos: [5, 370],
+  pos: [16, 170],
   zIndex: 3000,
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -123,9 +123,9 @@ const bestScoreRule: GameRule = {
 
 export const bestScore: GameObjectConfig = {
   type: ObjectTypes.UI,
-  pos: [5, 380],
+  pos: [16, 195],
   zIndex: 3000,
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
