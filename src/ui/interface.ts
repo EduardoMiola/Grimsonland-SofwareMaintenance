@@ -18,15 +18,16 @@ function button(label: string, action: () => void, primary = false) {
   const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
   if (primary) b.className = 'primary'; b.onclick = action; return b;
 }
-function panel(title: string, subtitle: string) {
+function panel(title: string, subtitle?: string) {
   const host = root(); if (!host) return null;
   if (!host.querySelector('.panel')) previousFocus = document.activeElement as HTMLElement;
   host.innerHTML = ''; host.className = 'overlay';
   const card = document.createElement('section'); card.className = 'panel'; card.tabIndex = -1;
   card.setAttribute('aria-label', title);
   const h = document.createElement('h1'); h.textContent = title;
-  const p = document.createElement('p'); p.textContent = subtitle; p.className = 'subtitle';
-  card.append(h, p); host.append(card); return card;
+  card.append(h);
+  if (subtitle) { const p = document.createElement('p'); p.textContent = subtitle; p.className = 'subtitle'; card.append(p); }
+  host.append(card); return card;
 }
 function focusPanel(card: HTMLElement) { card.querySelector<HTMLElement>('button, input, select')?.focus(); }
 export function hidePanel() {
@@ -34,7 +35,7 @@ export function hidePanel() {
   if (previousFocus?.isConnected) previousFocus.focus(); previousFocus = null;
 }
 export function showSettings(game: Phaser.Game, back: () => void) {
-  const card = panel('SETTINGS', 'Audio and visual preferences.'); if (!card) return;
+  const card = panel('SETTINGS'); if (!card) return;
   const form = document.createElement('div'); form.className = 'settings';
   const status = document.createElement('p'); status.setAttribute('role', 'status'); status.className = 'status';
   function persist() {
@@ -62,7 +63,7 @@ export function showSettings(game: Phaser.Game, back: () => void) {
   }), status, button('BACK', back, true)); focusPanel(card);
 }
 export function showMainMenu(game: Phaser.Game, start: () => void) {
-  const card = panel('GRIMSONLAND', 'Survive the waves. Face the bosses.'); if (!card) return;
+  const card = panel('GRIMSONLAND'); if (!card) return;
   card.classList.add('main-menu');
   const controls = document.createElement('p'); controls.className = 'controls';
   controls.textContent = 'MOVE: WASD · AIM: MOUSE · CAST: CLICK OR SPACE · SPELLS: 1–4 · PAUSE: P / ESC';
@@ -78,7 +79,7 @@ export function showMainMenu(game: Phaser.Game, start: () => void) {
   focusPanel(card); applySettings(game);
 }
 export function showPause(battle: any) {
-  const card = panel('PAUSED', 'Time and progress are preserved.'); if (!card) return;
+  const card = panel('PAUSED'); if (!card) return;
   card.append(button('RESUME', () => battle.resumeGame(), true), button('RESTART', () => battle.restartFromPause()),
     button('SETTINGS', () => showSettings(battle.game, () => showPause(battle))),
     button('AUDIO: ' + (battle.sound.mute ? 'OFF' : 'ON'), () => { battle.toggleAudio(); showPause(battle); }),
@@ -92,7 +93,7 @@ export function demoEnabled() { return typeof window !== 'undefined' && new URLS
 let demoWave = 13;
 export function startingWave() { return demoEnabled() ? demoWave : 1; }
 export function resetHud() { lastWave = 0; waveUntil = 0; if (typeof document !== 'undefined') { const hud = document.getElementById('hud'); if (hud) hud.hidden = true; } }
-export function updateHud(wave: number, killed: number, target: number, bossHealth: number | null, bossMax: number) {
+export function updateHud(wave: number, killed: number, target: number) {
   if (typeof document === 'undefined') return;
   const hud = document.getElementById('hud'); if (!hud) return; hud.hidden = false;
   el('wave-title').textContent = 'WAVE ' + wave;
@@ -100,8 +101,6 @@ export function updateHud(wave: number, killed: number, target: number, bossHeal
   const progress = el('wave-progress') as HTMLProgressElement; progress.max = target; progress.value = killed;
   if (lastWave !== wave) { lastWave = wave; waveUntil = Date.now() + 3000; el('wave-announcement').textContent = 'WAVE ' + wave + (wave % 5 === 0 ? ' · BOSS WAVE' : ''); }
   el('wave-announcement').hidden = Date.now() > waveUntil;
-  const boss = el('boss-health'); boss.hidden = bossHealth === null;
-  if (bossHealth !== null) { const bar = el('boss-progress') as HTMLProgressElement; bar.max = bossMax; bar.value = Math.max(0, bossHealth); el('boss-count').textContent = Math.max(0, Math.ceil(bossHealth)) + ' / ' + bossMax; }
   el('demo-label').hidden = !demoEnabled();
 }
 // Keep keyboard navigation inside menus and avoid activating the game with Space.

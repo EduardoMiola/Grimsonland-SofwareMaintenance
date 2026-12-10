@@ -24,7 +24,7 @@ Fonte das estimativas e da identificação do responsável: informações da Ent
 - Menus HTML responsivos em inglês para início, pausa, configurações e fim de partida, reutilizando os botões e texturas originais; navegação por teclado, foco visível, rolagem em janelas baixas e texto dentro dos botões.
 - Área de jogo em 1024 × 768 com escala proporcional `SHOW_ALL`, sem alterar coordenadas da física.
 - Volume geral, volume de música, detalhes visuais (sem névoa no modo reduzido) e tela cheia. Preferências locais validadas e persistidas quando o navegador permite.
-- HUD com anúncio de onda, progresso da meta e vida do chefe real.
+- HUD com anúncio de onda, progresso da meta sem barra global de vida do chefe.
 - Modo de demonstração explícito `?demo=1`, com seleção das ondas 1, 12, 13, 14 e 15. Sem esse parâmetro, a partida sempre começa na onda 1. Não há invulnerabilidade, mortes artificiais ou alteração das metas.
 
 ## Dificuldades e aprendizados concretos
@@ -42,7 +42,7 @@ Original: `BrooklynKing/Grimsonland`, revisão `a26bdf4d2ee18f79a0c6b4eeb8ca45df
 
 Os vídeos foram gravados da tela do Chromium executando os jogos reais, em 1024 × 768, sem áudio. Nas duas versões, foi repetido o início da onda 1 com a mesma sequência de comandos: D (1,2 s), S (0,9 s), Espaço (1,5 s), P, espera (2,5 s), P e A (1,2 s). A semente aleatória é a mesma; diferenças de execução e de regras podem produzir inimigos e pontuações diferentes. A comparação não representa uma medição de desempenho.
 
-A gravação adicional usa o modo de demonstração para iniciar diretamente na onda 15 e mostrar o chefe periódico, sua vida, combate e pausa. Ela não representa uma partida concluída até a onda 15. Os arquivos são capturas reais do navegador, sem cenas desenhadas para substituir o jogo.
+A gravação adicional usa o modo de demonstração para iniciar diretamente na onda 15 e mostrar o chefe periódico, combate e pausa. Ela não representa uma partida concluída até a onda 15. Os arquivos são capturas reais do navegador, sem cenas desenhadas para substituir o jogo.
 
 A cópia original publicada recebeu somente adaptação de empacotamento: caminhos relativos de recursos e biblioteca Phaser local. Suas regras, menus e resolução fixa permanecem as do código original.
 

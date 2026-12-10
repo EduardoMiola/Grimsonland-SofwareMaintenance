@@ -1,5 +1,5 @@
 import { ObjectTypes } from './constants';
-import { ui as uiRender, text as textRender, expBar as expBarRender } from '../renderers';
+import { ui as uiRender } from '../renderers';
 
 import type { GameObject, GameObjectConfig, GameRule } from '../../engine';
 
@@ -34,7 +34,7 @@ export const counter: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
   pos: [16, 30],
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -67,7 +67,7 @@ export const level: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
   pos: [35, 85],
-  render: expBarRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#EFEFEF',
@@ -87,7 +87,7 @@ export const timer: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
   pos: [16, 58],
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -106,7 +106,7 @@ export const bestTime: GameObjectConfig = {
   type: ObjectTypes.UI,
   pos: [16, 170],
   zIndex: 3000,
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -125,7 +125,7 @@ export const bestScore: GameObjectConfig = {
   type: ObjectTypes.UI,
   pos: [16, 195],
   zIndex: 3000,
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',

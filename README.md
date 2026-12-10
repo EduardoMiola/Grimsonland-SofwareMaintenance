@@ -49,7 +49,7 @@ Os menus de início, pausa, configurações e fim de partida usam layout respons
 
 Em **SETTINGS**, ajuste o volume geral, o volume da música, os detalhes visuais (completos ou reduzidos, sem névoa) e ative a tela cheia. Volumes e detalhes são salvos neste navegador. Tela cheia depende de permissão/interação do navegador e não é persistida. Se o armazenamento estiver bloqueado, as preferências funcionam durante a sessão e o menu informa que não foi possível salvá-las.
 
-O HUD mostra a onda, o número de inimigos derrotados em relação à meta, um anúncio de nova onda e a vida do chefe enquanto ele estiver ativo. O renderer de texto também foi corrigido para não aplicar duas vezes a posição do objeto.
+O HUD mantém apenas o medidor da onda, com o número de inimigos derrotados em relação à meta e o anúncio de nova onda. A barra global de vida do chefe e o bloco de score, tempo, nível, experiência e recordes foram ocultados. Os cálculos de progresso e recordes continuam ativos; a pontuação aparece ao fim da partida. O renderer de texto também foi corrigido para não aplicar duas vezes a posição do objeto.
 
 ## Demonstração de ondas e chefe
 
@@ -80,3 +80,5 @@ O teste de navegador utiliza `playwright-core`. Ajuste `CHROMIUM_PATH` para o ex
 `scripts/gravar-demo.cjs` grava a tela real do Chromium. Requer também FFmpeg disponibilizado para o Playwright (por exemplo, `npx playwright-core install ffmpeg`) e uma cópia original servida na porta 3189. `GAME_URL`, `ORIGINAL_URL` e `EVIDENCE_DIR` podem alterar os endereços e a pasta de saída. As gravações não contêm áudio. A demonstração da onda 15 é identificada como início direto, não como progressão concluída.
 
 A interface do jogo está em inglês. Os botões e seletores reutilizam o sprite original `buttons.png`; os painéis usam a moldura original `borders.png` e a textura original de terreno e os indicadores mantêm a paleta de dourado, cinza e vermelho do jogo.
+
+Os menus exibem somente títulos, controles e informações úteis: foram removidas as frases decorativas do início, da pausa e das configurações.

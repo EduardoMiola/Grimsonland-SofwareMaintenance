@@ -295,9 +295,7 @@ export class Battle extends Phaser.State {
     const controller = this.gameLayer.getObjectsByType(ObjectTypes.Controller)[0];
     if (controller) {
       const p = controller.parameters;
-      const boss = this.gameLayer.getObjectsByType(ObjectTypes.Monster).find(enemy => /^monsterBoss-/.test(enemy.id));
-      updateHud(p.currentWave, p.monsterKilled, p.monsterOnWave,
-        boss ? boss.parameters.health : null, boss ? boss.defaultParameters.health : 50);
+      updateHud(p.currentWave, p.monsterKilled, p.monsterOnWave);
     }
   }
 }
