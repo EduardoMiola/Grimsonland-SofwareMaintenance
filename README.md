@@ -64,18 +64,21 @@ Responsável informado nos três formulários: **Eduardo Miola Ceron**. Não for
 
 Fonte: informações da Entrega 5 e formulários fornecidas pelo autor em 10/12/2026. Sem apontamentos reais, não é possível calcular ou justificar desvios numéricos. As melhorias posteriores não foram somadas retroativamente às 48 h.
 
-### Estimativa da revisão automatizada de 10/12/2026
+### Estimativa revisada de planejamento e desenvolvimento
 
-A pedido do autor, segue uma **estimativa retrospectiva**, feita pelo assistente, do tempo de execução da revisão nesta conversa. São valores aproximados, não um cronômetro ou registro de esforço humano. Foram desconsiderados os intervalos de espera por mensagens do usuário; compilação, downloads, testes e renderização foram incluídos nas respectivas atividades.
+A pedido do autor, a apresentação utiliza a seguinte **estimativa retrospectiva de esforço de projeto**, incluindo planejamento, implementação e validação. É uma proposta de esforço, não uma medição nem um apontamento de horas efetivamente trabalhadas. Ela substitui a estimativa anterior de duração da execução automatizada, que não era adequada para representar o esforço de um projeto.
 
-| Atividade da revisão | Tempo aproximado |
+| Atividade | Estimativa revisada |
 | --- | ---: |
-| Interface responsiva, configurações, HUD e ajustes visuais | 25 min |
-| Testes e gravações reais | 10 min |
-| Documentação e apresentação, incluindo revisões | 15 min |
-| **Total estimado da execução automatizada** | **50 min** |
+| Planejamento e análise | 4h30 |
+| Pausa completa | 2 h |
+| Progressão das ondas | 3 h |
+| Testes automatizados e atualização do build | 4 h |
+| **Total estimado** | **13h30** |
 
-Esta estimativa não representa as horas reais das três mudanças históricas da Entrega 5, nem converte as 48 h previstas em 50 min. Datas de commits também não medem tempo de trabalho.
+O planejamento considera entendimento dos requisitos, análise do código existente, definição da abordagem e organização da demonstração. O desenvolvimento e a validação consideram implementação, depuração e conferência do comportamento. As estimativas são aproximadas e não comprovam dedicação efetiva do integrante.
+
+A previsão original da Entrega 5 continua sendo **48 h**; o planejamento não foi discriminado como uma linha separada nessa previsão. Sem apontamentos de horas reais, não é possível calcular um desvio real entre o previsto e o realizado. Datas de commits ou duração da execução do assistente não substituem esses registros.
 
 ## Dificuldades e aprendizados
 
