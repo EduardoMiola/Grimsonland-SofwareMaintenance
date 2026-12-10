@@ -54,7 +54,7 @@ fs.mkdirSync(out, { recursive: true });
  assert.strictEqual(await page.locator('#details').inputValue(),'reduced');
  await page.getByRole('button',{name:'BACK',exact:true}).click();
  await page.locator('#demo-wave').selectOption('15'); await page.getByRole('button',{name:'START',exact:true}).click();
- await page.waitForFunction(()=>window.game.state.getCurrentState().gameLayer.getObjectsByType('monster').some(enemy=>enemy.id.startsWith('monsterBoss-')));
+ await page.waitForFunction(()=>window.game?.state.current==='Battle' && window.game.state.getCurrentState().gameLayer?.getObjectsByType('monster').some(enemy=>enemy.id.startsWith('monsterBoss-')));
  assert.strictEqual(await page.locator('#boss-health').count(),0);
  assert.strictEqual(await page.locator('#wave-title').textContent(),'WAVE 15');
  await page.screenshot({path:out+'/boss-real.png'});
@@ -75,8 +75,22 @@ fs.mkdirSync(out, { recursive: true });
  await page.evaluate(()=>window.game.state.getCurrentState().stopBattle());
  await page.getByRole('button',{name:'RESTART',exact:true}).click();
  await page.waitForFunction(()=>window.game.state.getCurrentState().gameOver===false);
+ // Storage may be denied entirely by browser privacy settings.
+ const blocked = await browser.newContext();
+ await blocked.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+  configurable: true, get() { throw new DOMException('Storage blocked', 'SecurityError'); }
+ }));
+ const blockedPage = await blocked.newPage(); blockedPage.on('pageerror', error => errors.push(error.message));
+ await blockedPage.goto(base + '/');
+ await blockedPage.getByRole('button',{name:'START',exact:true}).click();
+ await blockedPage.waitForFunction(()=>document.querySelector('#wave-title')?.textContent==='WAVE 1');
+ await blockedPage.evaluate(()=>{const battle=window.game.state.getCurrentState();battle.parameters.monstersKilled=5;battle.parameters.gameTimer=120;battle.stopBattle();});
+ await blockedPage.getByRole('heading',{name:'YOU DIED!',exact:true}).waitFor();
+ await blockedPage.getByRole('button',{name:'RESTART',exact:true}).click();
+ await blockedPage.waitForFunction(()=>!window.game.state.getCurrentState().gameOver);
+ await blocked.close();
  assert.deepStrictEqual(errors,[]);
- fs.writeFileSync(out+'/checks.json',JSON.stringify({viewports:results,persistence:true,pause:true,boss15:true,restart:true,normalWave1:true,defeat:true,fullscreen:true,pageErrors:errors},null,2));
+ fs.writeFileSync(out+'/checks.json',JSON.stringify({viewports:results,persistence:true,pause:true,boss15:true,restart:true,normalWave1:true,defeat:true,fullscreen:true,storageBlocked:true,pageErrors:errors},null,2));
  console.log('Browser checks passed:',results.length,'viewport sizes; persistence, pause, boss, restart and defeat.');
  await browser.close();
 })().catch(error=>{console.error(error);process.exit(1)});

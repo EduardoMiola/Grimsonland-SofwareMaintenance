@@ -83,7 +83,7 @@ A previsão original da Entrega 5 continua sendo **48 h**; o planejamento não f
 
 - **Controles fora da janela:** coordenadas absolutas e instruções presas ao botão de início dificultavam a adaptação. Os menus passaram para fluxo CSS, enquanto o canvas preserva uma resolução lógica estável. Aprendizado: separar layout de interface das coordenadas do mundo.
 - **Textos deslocados:** a camada aplicava a posição e `fillText` a aplicava novamente. O renderer passou a desenhar na origem local. Aprendizado: conferir a cadeia de transformações antes de ajustar números isolados.
-- **Persistência inválida:** JSON corrompido ou armazenamento bloqueado não pode impedir o jogo. A leitura valida os dados e usa padrões; a gravação informa falhas. Aprendizado: tratar preferências como dados externos.
+- **Persistência inválida:** JSON corrompido ou armazenamento bloqueado não pode impedir o jogo, inclusive na leitura e gravação de recordes. A leitura valida os dados e usa padrões; a gravação informa falhas. Aprendizado: tratar preferências como dados externos.
 - **Distribuição local:** o servidor não declarava `text/css`. O tipo de conteúdo foi corrigido e o Phaser passou a ser incluído no build. Aprendizado: verificar a aplicação servida, além de sua compilação.
 
 Os exemplos descrevem problemas técnicos observados na implementação; não atribuem experiências a integrantes não identificados.
@@ -101,7 +101,7 @@ Leia [tests/GUIA.md](tests/GUIA.md). Os testes de regras usam código real do pr
 - `tests/configuracoes.test.cjs`: validação e persistência das preferências.
 - `tests/apoio.cjs`: carregamento de TypeScript e simulações para execução no Node.
 
-Foram verificados **33 cenários**, a compilação e os tipos. Os testes da interface no Chromium cobrem sete janelas: **320×568, 568×320, 640×400, 768×1024, 1024×768, 1366×768 e 1920×1080**. Também exercitam persistência, pausa/retomada, chefe na onda 15, reinício, retorno ao menu, derrota e tela cheia. Isso não equivale a testar todos os navegadores e dispositivos existentes.
+Foram verificados **35 cenários**, a compilação e os tipos. Os testes da interface no Chromium cobrem sete janelas: **320×568, 568×320, 640×400, 768×1024, 1024×768, 1366×768 e 1920×1080**. Também exercitam persistência, pausa/retomada, chefe na onda 15, reinício, retorno ao menu, derrota, tela cheia e início/fim de partida com armazenamento bloqueado. Isso não equivale a testar todos os navegadores e dispositivos existentes.
 
 Com o jogo servido e Chromium instalado:
 

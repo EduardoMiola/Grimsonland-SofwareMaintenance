@@ -12,6 +12,16 @@ import {
 
 import type { GameLayerConfig } from '../engine';
 
+// Records must not prevent gameplay when browser storage is unavailable.
+function readRecord(key: string): number {
+  try { return Math.max(0, parseInt(localStorage.getItem(key) || '0', 10) || 0); }
+  catch (_) { return 0; }
+}
+function saveRecord(key: string, value: number) {
+  try { localStorage.setItem(key, String(value)); }
+  catch (_) { /* Keep the session record in memory when persistence is blocked. */ }
+}
+
 const LAYER_CONFIG: Omit<GameLayerConfig, 'ctx' | 'state' | 'init'> = {
   id: 'mainLayer',
   size: [1324, 1068],
@@ -193,13 +203,11 @@ export class Battle extends Phaser.State {
   }
 
   initGameParameters() {
-    const bestTimeFromStorage = localStorage.getItem('bestTime');
-    const bestScoreFromStorage = localStorage.getItem('bestScore');
     this.parameters = {
       monstersKilled: 0,
       gameTimer: 0,
-      bestTime: bestTimeFromStorage ? parseInt(bestTimeFromStorage) || 0 : 0,
-      bestScore: bestScoreFromStorage ? parseInt(bestScoreFromStorage) || 0 : 0,
+      bestTime: readRecord('bestTime'),
+      bestScore: readRecord('bestScore'),
     };
   }
 
@@ -242,12 +250,12 @@ export class Battle extends Phaser.State {
     if (this.parameters.gameTimer > this.parameters.bestTime) {
       this.parameters.bestTime = this.parameters.gameTimer;
 
-      localStorage.setItem('bestTime', this.parameters.bestTime.toString());
+      saveRecord('bestTime', this.parameters.bestTime);
     }
     if (this.parameters.monstersKilled > this.parameters.bestScore) {
       this.parameters.bestScore = this.parameters.monstersKilled;
 
-      localStorage.setItem('bestScore', this.parameters.bestScore.toString());
+      saveRecord('bestScore', this.parameters.bestScore);
     }
   }
 

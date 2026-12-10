@@ -43,5 +43,6 @@
   "normalWave1": true,
   "defeat": true,
   "fullscreen": true,
+  "storageBlocked": true,
   "pageErrors": []
 }
