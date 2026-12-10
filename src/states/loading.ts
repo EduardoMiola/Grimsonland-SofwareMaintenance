@@ -14,7 +14,7 @@ export class Loading extends Phaser.State {
 
     this.game.load.setPreloadSprite(this.game.add.image(400, 300, 'loading'));
 
-    this.game.load.spritesheet('button', '../assets/img/buttons.png', 293, 54);
+    this.game.load.spritesheet('button', './assets/img/buttons.png', 293, 54);
 
     Object.keys(IMAGES).forEach((imageID: string) => {
       this.game.load.image(imageID, IMAGES[imageID as keyof typeof IMAGES]);

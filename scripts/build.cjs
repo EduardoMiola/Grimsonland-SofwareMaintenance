@@ -22,6 +22,9 @@ webpack(config, (erro, resultado) => {
     return;
   }
   copiarPasta(path.join(raiz, 'src/assets'), path.join(destino, 'assets'));
+  fs.copyFileSync(path.join(raiz, 'src/ui/style.css'), path.join(destino, 'ui.css'));
+  fs.mkdirSync(path.join(destino, 'assets/vendor'), { recursive: true });
+  fs.copyFileSync(require.resolve('phaser/build/phaser.min.js'), path.join(destino, 'assets/vendor/phaser.min.js'));
   fs.copyFileSync(path.join(raiz, 'src/index.html'), path.join(destino, 'index.html'));
   console.log('Jogo gerado em dist/. Use npm run servir para abrir no navegador.');
 });

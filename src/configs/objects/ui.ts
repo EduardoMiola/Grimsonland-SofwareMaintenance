@@ -33,7 +33,7 @@ const countMonsterKilled: GameRule = {
 export const counter: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
-  pos: [5, 13],
+  pos: [16, 30],
   render: textRender,
   parameters: {
     weight: 'bold',
@@ -47,7 +47,7 @@ export const leftOnWaveLabel: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
   pos: [5, 100],
-  render: textRender,
+  render: false,
   parameters: {
     weight: 'bold',
     color: '#DAA520',
@@ -66,7 +66,7 @@ const levelRule: GameRule = {
 export const level: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
-  pos: [35, 45],
+  pos: [35, 85],
   render: expBarRender,
   parameters: {
     weight: 'bold',
@@ -86,7 +86,7 @@ const timerRule: GameRule = {
 export const timer: GameObjectConfig = {
   type: ObjectTypes.UI,
   zIndex: 3000,
-  pos: [5, 23],
+  pos: [16, 58],
   render: textRender,
   parameters: {
     weight: 'bold',
@@ -104,7 +104,7 @@ const bestTimeRule: GameRule = {
 
 export const bestTime: GameObjectConfig = {
   type: ObjectTypes.UI,
-  pos: [5, 370],
+  pos: [16, 170],
   zIndex: 3000,
   render: textRender,
   parameters: {
@@ -123,7 +123,7 @@ const bestScoreRule: GameRule = {
 
 export const bestScore: GameObjectConfig = {
   type: ObjectTypes.UI,
-  pos: [5, 380],
+  pos: [16, 195],
   zIndex: 3000,
   render: textRender,
   parameters: {

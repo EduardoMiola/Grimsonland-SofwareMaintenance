@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { startingWave } from '../../ui/interface';
 
 import { ObjectTypes } from '../objects/constants';
 import type { GameObject, GameRule } from '../../engine';
@@ -31,8 +32,8 @@ export function isSpecialWave(wave: number): boolean {
 
 export const monsterController: GameRule = {
   init(obj: GameObject) {
-    obj.parameters.currentWave = 1;
-    obj.parameters.monsterOnWave = targetForWave(1);
+    obj.parameters.currentWave = startingWave();
+    obj.parameters.monsterOnWave = targetForWave(obj.parameters.currentWave);
     obj.parameters.monsterKilled = 0;
     obj.parameters.monsterSpawned = 0;
     obj.parameters.currentMonsterCooldown = 0;

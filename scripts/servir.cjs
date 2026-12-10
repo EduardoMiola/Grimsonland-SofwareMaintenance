@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const pasta = path.resolve(__dirname, '../dist');
-const tipos = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpeg': 'image/jpeg', '.mp3': 'audio/mpeg' };
+const tipos = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpeg': 'image/jpeg', '.mp3': 'audio/mpeg' };
 
 http.createServer((requisicao, resposta) => {
   const endereco = new URL(requisicao.url, 'http://localhost');

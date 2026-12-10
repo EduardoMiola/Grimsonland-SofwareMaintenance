@@ -1,7 +1,5 @@
 import Phaser from 'phaser';
-
-const INFO_TEXT =
-  ' MOVING: WASD\n AIM: MOUSE\n CAST SPELL: MOUSE CLICK OR SPACE\n SELECT SPELL: 1, 2, 3, 4\n PAUSE: P OR ESC';
+import { hidePanel, resetHud, showMainMenu, applySettings } from '../ui/interface';
 
 export class MainMenu extends Phaser.State {
   private menuTheme!: Phaser.Sound;
@@ -18,34 +16,14 @@ export class MainMenu extends Phaser.State {
     this.generateControls();
 
     this.menuTheme.play();
+    applySettings(this.game);
   }
 
   generateControls() {
-    const button = this.add.button(
-      512,
-      384,
-      'button',
-      this.startGame,
-      this,
-      2,
-      0,
-      1,
-      2
-    );
-    const start = this.add.text(0, 3, 'START', {
-      fill: '#efefef',
-    });
-    const info = this.add.text(-300, -300, INFO_TEXT, {
-      fontSize: '20px',
-      fill: '#efefef',
-    });
-
-    start.anchor.setTo(0.5, 0.5);
-    info.anchor.setTo(0.5, 0.5);
-    button.anchor.setTo(0.5, 0.5);
-
-    button.addChild(start);
-    button.addChild(info);
+    resetHud();
+    showMainMenu(this.game, () => this.startGame());
+    const pause = document.getElementById('pause-control');
+    if (pause) pause.hidden = true;
   }
 
   startGame() {
@@ -53,6 +31,7 @@ export class MainMenu extends Phaser.State {
   }
 
   shutdown() {
+    hidePanel();
     this.menuTheme.stop();
   }
 }
