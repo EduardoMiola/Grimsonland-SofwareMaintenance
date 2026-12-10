@@ -38,4 +38,3 @@ A previsão original da Entrega 5 continua sendo **48 h**; o planejamento não f
 - **Distribuição local:** o servidor não declarava `text/css`. O tipo de conteúdo foi corrigido e o Phaser passou a ser incluído no build. Aprendizado: verificar a aplicação servida, além de sua compilação.
 
 Os exemplos descrevem problemas técnicos observados na implementação; não atribuem experiências a integrantes não identificados.
-
