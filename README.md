@@ -70,13 +70,12 @@ A pedido do autor, a apresentação utiliza a seguinte **estimativa retrospectiv
 
 | Atividade | Estimativa revisada |
 | --- | ---: |
-| Planejamento e análise | 4h30 |
-| Pausa completa | 2 h |
-| Progressão das ondas | 3 h |
-| Testes automatizados e atualização do build | 4 h |
-| **Total estimado** | **13h30** |
+| Pausa completa, incluindo 4h30 de planejamento | 6h30 |
+| Progressão das ondas, incluindo 4h30 de planejamento | 7h30 |
+| Testes automatizados e atualização do build, incluindo 4h30 de planejamento | 8h30 |
+| **Total estimado** | **22h30** |
 
-O planejamento considera entendimento dos requisitos, análise do código existente, definição da abordagem e organização da demonstração. O desenvolvimento e a validação consideram implementação, depuração e conferência do comportamento. As estimativas são aproximadas e não comprovam dedicação efetiva do integrante.
+Cada mudança incorpora 4h30 de planejamento, totalizando 13h30 de planejamento nas três atividades. O planejamento considera entendimento dos requisitos, análise do código existente, definição da abordagem e organização da demonstração. O desenvolvimento e a validação consideram implementação, depuração e conferência do comportamento. As estimativas são aproximadas e não comprovam dedicação efetiva do integrante.
 
 A previsão original da Entrega 5 continua sendo **48 h**; o planejamento não foi discriminado como uma linha separada nessa previsão. Sem apontamentos de horas reais, não é possível calcular um desvio real entre o previsto e o realizado. Datas de commits ou duração da execução do assistente não substituem esses registros.
 
